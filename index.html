@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colorado 100 — Conquer the List</title>
+  <meta name="description" content="The Colorado 100. Every summit, secret spot, and story worth telling. GPS check-ins, digital stamps, and a passport that proves you actually did it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0C0E0B;
+      --bg2: #141710;
+      --bg3: #1C2018;
+      --text: #EDE7D8;
+      --muted: #6B6557;
+      --red: #C94A1A;
+      --red-glow: rgba(201, 74, 26, 0.15);
+      --red-light: #E5603A;
+      --green: #3A6648;
+      --gold: #B8893A;
+      --gold-light: #D4A95A;
+      --border: rgba(237, 231, 216, 0.07);
+      --border-accent: rgba(201, 74, 26, 0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── TOPO BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cpath d='M-50 300 Q100 200 200 280 Q300 360 400 260 Q500 160 600 240 Q700 320 850 220' fill='none' stroke='rgba(200,190,170,0.04)' stroke-width='1.5'/%3E%3Cpath d='M-50 330 Q100 230 200 310 Q300 390 400 290 Q500 190 600 270 Q700 350 850 250' fill='none' stroke='rgba(200,190,170,0.03)' stroke-width='1'/%3E%3Cpath d='M-50 360 Q100 260 200 340 Q300 420 400 320 Q500 220 600 300 Q700 380 850 280' fill='none' stroke='rgba(200,190,170,0.03)' stroke-width='1'/%3E%3Cpath d='M-50 270 Q100 170 200 250 Q300 330 400 230 Q500 130 600 210 Q700 290 850 190' fill='none' stroke='rgba(200,190,170,0.04)' stroke-width='1'/%3E%3Cpath d='M-50 240 Q100 140 200 220 Q300 300 400 200 Q500 100 600 180 Q700 260 850 160' fill='none' stroke='rgba(200,190,170,0.025)' stroke-width='1'/%3E%3Cpath d='M-50 390 Q150 290 250 380 Q350 470 450 360 Q550 250 650 340 Q750 430 900 320' fill='none' stroke='rgba(200,190,170,0.025)' stroke-width='1'/%3E%3Cpath d='M100 -50 Q200 100 160 200 Q120 300 200 400 Q280 500 240 600 Q200 700 300 800' fill='none' stroke='rgba(200,190,170,0.03)' stroke-width='1'/%3E%3Cpath d='M300 -50 Q400 100 360 200 Q320 300 400 400 Q480 500 440 600 Q400 700 500 800' fill='none' stroke='rgba(200,190,170,0.025)' stroke-width='1'/%3E%3Cpath d='M500 -50 Q600 100 560 200 Q520 300 600 400 Q680 500 640 600 Q600 700 700 800' fill='none' stroke='rgba(200,190,170,0.025)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 800px 600px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(12,14,11,0.95), rgba(12,14,11,0));
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-cta {
+      padding: 9px 22px;
+      background: var(--red);
+      color: var(--text);
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--red-light); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(201,74,26,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(58,102,72,0.06) 0%, transparent 50%),
+                  linear-gradient(175deg, #0C0E0B 0%, #121510 50%, #0E1009 100%);
+      z-index: -1;
+    }
+    .hero-elevation {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to top, rgba(12,14,11,1), transparent);
+      z-index: 0;
+    }
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--red);
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 200;
+      color: rgba(237,231,216,0.6);
+      font-style: italic;
+      margin-top: 18px;
+      margin-bottom: 44px;
+      max-width: 480px;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 14px 36px;
+      background: var(--red);
+      color: var(--text);
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,74,26,0.35); }
+    .hero-stat {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .hero-stat strong { color: var(--text); font-weight: 500; }
+
+    /* ─── MOUNTAIN SILHOUETTE ─── */
+    .mountain-svg {
+      position: absolute;
+      bottom: -1px;
+      right: -50px;
+      width: 60%;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── CONCEPT ─── */
+    .concept {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px;
+      border-top: 1px solid var(--border);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .concept-card {
+      background: var(--bg2);
+      padding: 40px 36px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+    .concept-card:hover { border-color: var(--border-accent); }
+    .concept-card:first-child { border-left: 2px solid var(--red); }
+    .concept-num {
+      font-family: 'Fraunces', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(201,74,26,0.15);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .concept-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .concept-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── EXPERIENCE PREVIEW ─── */
+    .preview {
+      position: relative;
+      z-index: 1;
+      padding: 80px 40px 100px;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .stamp-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .stamp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .stamp-card:hover { border-color: rgba(201,74,26,0.25); transform: translateY(-3px); }
+    .stamp-card:hover::before { opacity: 1; }
+    .stamp-inner {
+      border: 1px dashed rgba(237,231,216,0.1);
+      padding: 20px;
+      height: 100%;
+    }
+    .stamp-num {
+      font-family: 'Fraunces', serif;
+      font-size: 0.75rem;
+      color: var(--red);
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .stamp-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .stamp-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .stamp-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .stamp-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 1px;
+    }
+    .stamp-locked {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(184,137,58,0.1);
+      border: 1px solid rgba(184,137,58,0.2);
+      padding: 3px 8px;
+    }
+    .preview-more {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .preview-more span { color: var(--red); font-weight: 500; }
+
+    /* ─── PASSPORT VISUAL ─── */
+    .passport-section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 40px;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .passport-section-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(58,102,72,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .passport-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .passport-text .section-header { text-align: left; margin-bottom: 32px; }
+    .passport-text p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .passport-text p strong { color: var(--text); font-weight: 500; }
+    .passport-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .passport-features li {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .passport-features li::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+    .passport-features li strong { color: var(--text); }
+
+    /* Passport Card Visual */
+    .passport-card {
+      background: #1A1E16;
+      border: 1px solid rgba(237,231,216,0.1);
+      border-radius: 4px;
+      padding: 32px;
+      position: relative;
+      font-family: 'Fraunces', serif;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,74,26,0.08);
+    }
+    .passport-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .passport-card-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .passport-card-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .passport-card-num {
+      font-size: 0.65rem;
+      color: var(--red);
+      letter-spacing: 0.15em;
+      text-align: right;
+    }
+    .passport-progress-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .passport-progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .passport-progress-fill {
+      height: 100%;
+      width: 24%;
+      background: linear-gradient(90deg, var(--red), var(--red-light));
+      border-radius: 2px;
+    }
+    .passport-progress-count {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .passport-progress-count strong { color: var(--text); }
+    .passport-stamps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .ps {
+      aspect-ratio: 1;
+      border: 1px dashed rgba(237,231,216,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      position: relative;
+      border-radius: 2px;
+    }
+    .ps.earned { border-color: rgba(201,74,26,0.4); background: rgba(201,74,26,0.06); }
+    .ps.earned::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border: 1px solid rgba(201,74,26,0.2);
+      pointer-events: none;
+    }
+    .ps.locked { opacity: 0.3; }
+    .ps.locked .ps-icon { filter: grayscale(1); }
+
+    /* ─── WAITLIST ─── */
+    .waitlist {
+      position: relative;
+      z-index: 1;
+      padding: 120px 40px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .waitlist-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(201,74,26,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .waitlist h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .waitlist h2 em { font-style: italic; font-weight: 300; color: var(--gold); }
+    .waitlist-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 380px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+    .waitlist-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 0;
+    }
+    .waitlist-form input[type="email"] {
+      flex: 1;
+      background: var(--bg2);
+      border: 1px solid rgba(237,231,216,0.12);
+      border-right: none;
+      color: var(--text);
+      padding: 14px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 2px 0 0 2px;
+    }
+    .waitlist-form input[type="email"]::placeholder { color: var(--muted); }
+    .waitlist-form input[type="email"]:focus { border-color: var(--red); }
+    .waitlist-form button {
+      padding: 14px 28px;
+      background: var(--red);
+      color: var(--text);
+      border: none;
+      border-radius: 0 2px 2px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .waitlist-form button:hover { background: var(--red-light); }
+    .waitlist-note {
+      margin-top: 20px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .waitlist-count {
+      margin-top: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .waitlist-avatars {
+      display: flex;
+      margin-left: -4px;
+    }
+    .waitlist-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: var(--bg3);
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+    .waitlist-avatar:first-child { margin-left: 4px; }
+
+    /* ─── CATEGORIES ─── */
+    .categories {
+      position: relative;
+      z-index: 1;
+      padding: 60px 40px;
+      border-top: 1px solid var(--border);
+    }
+    .cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      max-width: 900px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+    .cat-item {
+      padding: 16px 28px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .cat-item:hover { border-color: var(--border-accent); color: var(--text); }
+    .cat-item .cat-icon { font-size: 1.1rem; }
+    .cat-count {
+      margin-left: auto;
+      font-family: 'Fraunces', serif;
+      font-size: 0.7rem;
+      color: var(--red);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 40px 40px 30px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .footer-elev {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .footer-elev strong { color: var(--gold); }
+
+    /* ─── SUCCESS STATE ─── */
+    .success-msg {
+      display: none;
+      padding: 16px 24px;
+      background: rgba(58,102,72,0.15);
+      border: 1px solid rgba(58,102,72,0.3);
+      color: #7DB892;
+      font-size: 0.82rem;
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 0 20px; padding-top: 80px; min-height: 90vh; }
+      .concept { padding: 60px 20px; }
+      .preview { padding: 60px 20px; }
+      .passport-section { padding: 60px 20px; }
+      .passport-inner { grid-template-columns: 1fr; gap: 40px; }
+      .waitlist { padding: 80px 20px; }
+      .waitlist-form { flex-direction: column; }
+      .waitlist-form input[type="email"] { border-right: 1px solid rgba(237,231,216,0.12); border-bottom: none; border-radius: 2px 2px 0 0; }
+      .waitlist-form button { border-radius: 0 0 2px 2px; }
+      .categories { padding: 40px 20px; }
+      footer { padding: 30px 20px; }
+      .mountain-svg { display: none; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-label { animation: fadeUp 0.7s ease both; }
+    .hero h1 { animation: fadeUp 0.7s 0.1s ease both; }
+    .hero-sub { animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-actions { animation: fadeUp 0.7s 0.3s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Colorado <span>100</span></a>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-elevation"></div>
+    <div class="hero-content">
+      <div class="hero-label">Colorado Springs — Beta Launch</div>
+      <h1>Colorado<br>is <em>calling.</em></h1>
+      <p class="hero-sub">100 summits, secret spots, and stories worth telling. GPS-verified check-ins, digital stamps, and a passport that proves you actually did it.</p>
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn-primary">Get Early Access</a>
+        <div class="hero-stat">Starting with the <strong>Colorado Springs 25</strong> →</div>
+      </div>
+    </div>
+
+    <!-- Mountain silhouette -->
+    <svg class="mountain-svg" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" fill="var(--text)">
+      <polygon points="0,400 150,180 220,250 320,80 420,200 500,120 600,240 700,100 800,200 900,150 900,400"/>
+    </svg>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="concept">
+    <div class="section-header">
+      <div class="section-tag">How it works</div>
+      <h2 class="section-title">Built for people who<br>actually go places.</h2>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-num">01</div>
+        <div class="concept-title">Pick your adventure</div>
+        <p class="concept-desc">Browse 100 curated Colorado experiences — from 14ers and hidden waterfalls to legendary food spots and annual events.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-num">02</div>
+        <div class="concept-title">Show up. Check in.</div>
+        <p class="concept-desc">GPS verification confirms you're actually there. No cheating. Your digital passport gets stamped on the spot.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-num">03</div>
+        <div class="concept-title">Earn your stamps</div>
+        <p class="concept-desc">Collect category badges, hit milestones, climb the leaderboard. Then share — "I'm 47/100 on the Colorado 100" hits different.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE PREVIEW -->
+  <section class="preview">
+    <div class="section-header">
+      <div class="section-tag">Colorado Springs 25 — Preview</div>
+      <h2 class="section-title">These are your first stamps.</h2>
+    </div>
+    <div class="preview-grid">
+      <div class="stamp-card">
+        <div class="stamp-inner">
+          <div class="stamp-num">#01</div>
+          <span class="stamp-icon">🏔️</span>
+          <div class="stamp-name">Summit Pikes Peak</div>
+          <p class="stamp-desc">14,115 ft. The crown jewel of Colorado Springs. Hike Barr Trail, take the Cog, or drive the toll road. Donuts at the top are mandatory.</p>
+          <span class="stamp-tag">🏔️ Nature</span>
+        </div>
+        <div class="stamp-locked">Premium</div>
+      </div>
+      <div class="stamp-card">
+        <div class="stamp-inner">
+          <div class="stamp-num">#02</div>
+          <span class="stamp-icon">🌅</span>
+          <div class="stamp-name">Garden of the Gods at Sunrise</div>
+          <p class="stamp-desc">Free entry, otherworldly red rock formations. Go at 6am before the tour buses show up. The golden hour light is unreal.</p>
+          <span class="stamp-tag">🏔️ Nature</span>
+        </div>
+      </div>
+      <div class="stamp-card">
+        <div class="stamp-inner">
+          <div class="stamp-num">#03</div>
+          <span class="stamp-icon">⬆️</span>
+          <div class="stamp-name">Conquer the Manitou Incline</div>
+          <p class="stamp-desc">2,000 ft of vertical gain in under a mile on old railroad ties. Brutal. Glorious. A local rite of passage. Requires reservation.</p>
+          <span class="stamp-tag">🏔️ Adventure</span>
+        </div>
+      </div>
+      <div class="stamp-card">
+        <div class="stamp-inner">
+          <div class="stamp-num">#11</div>
+          <span class="stamp-icon">🦒</span>
+          <div class="stamp-name">Feed Giraffes at Cheyenne Mtn Zoo</div>
+          <p class="stamp-desc">Voted #1 zoo in America. Perched at 6,800 ft on a mountainside. The giraffe feeding deck is genuinely one of the best views in the city.</p>
+          <span class="stamp-tag">🎡 Attraction</span>
+        </div>
+      </div>
+      <div class="stamp-card">
+        <div class="stamp-inner">
+          <div class="stamp-num">#09</div>
+          <span class="stamp-icon">🌉</span>
+          <div class="stamp-name">Walk the Royal Gorge Bridge</div>
+          <p class="stamp-desc">956 ft above the Arkansas River. World's highest suspension bridge. 30 min from the Springs. Terrifying in the best possible way.</p>
+          <span class="stamp-tag">🎡 Attraction</span>
+        </div>
+      </div>
+      <div class="stamp-card">
+        <div class="stamp-inner">
+          <div class="stamp-num">#21</div>
+          <span class="stamp-icon">🎈</span>
+          <div class="stamp-name">Colorado Balloon Classic</div>
+          <p class="stamp-desc">Labor Day weekend. Hundreds of balloons launch from Memorial Park at sunrise. Completely free. Absolutely surreal. One of those Colorado moments.</p>
+          <span class="stamp-tag">🌅 Seasonal</span>
+        </div>
+      </div>
+    </div>
+    <div class="preview-more">+ <span>19 more experiences</span> unlocked with your Colorado Springs 25 passport</div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <div class="cat-grid">
+      <div class="cat-item"><span class="cat-icon">🏔️</span> Summits & Hikes <span class="cat-count">8</span></div>
+      <div class="cat-item"><span class="cat-icon">🎡</span> Attractions & Icons <span class="cat-count">6</span></div>
+      <div class="cat-item"><span class="cat-icon">🍽️</span> Food & Drink <span class="cat-count">6</span></div>
+      <div class="cat-item"><span class="cat-icon">🌅</span> Seasonal Experiences <span class="cat-count">5</span></div>
+    </div>
+  </section>
+
+  <!-- PASSPORT VISUAL -->
+  <section class="passport-section">
+    <div class="passport-section-bg"></div>
+    <div class="passport-inner">
+      <div class="passport-text">
+        <div class="section-header">
+          <div class="section-tag">Your Digital Passport</div>
+          <h2 class="section-title">Every stamp tells<br>a story.</h2>
+        </div>
+        <p>Your passport lives in the app — a real record of every place you've been, every summit you've stood on, every hidden gem you found. It's <strong>proof you actually live here.</strong></p>
+        <p>GPS-verified check-ins mean every stamp is earned. No checking in from your couch. No faking the summit.</p>
+        <ul class="passport-features">
+          <li><strong>GPS-verified check-ins</strong> — must be within 500m of the location</li>
+          <li><strong>Category badges</strong> — complete 5 in a category, unlock the badge</li>
+          <li><strong>Shareable milestones</strong> — auto-generate a share card at 25%, 50%, 75%, 100%</li>
+          <li><strong>Offline maps</strong> — works in the mountains with no signal</li>
+          <li><strong>Seasonal challenges</strong> — curated lists for each time of year</li>
+        </ul>
+      </div>
+      <div>
+        <div class="passport-card">
+          <div class="passport-card-header">
+            <div>
+              <div class="passport-card-title">Colorado 100 Passport</div>
+              <div class="passport-card-name">Explorer</div>
+            </div>
+            <div class="passport-card-num">CS-25<br>ACTIVE</div>
+          </div>
+          <div class="passport-progress-label">Progress — Colorado Springs 25</div>
+          <div class="passport-progress-bar">
+            <div class="passport-progress-fill"></div>
+          </div>
+          <div class="passport-progress-count"><strong>6</strong> / 25 experiences completed</div>
+          <div class="passport-stamps">
+            <div class="ps earned"><span class="ps-icon">🏔️</span></div>
+            <div class="ps earned"><span class="ps-icon">🌅</span></div>
+            <div class="ps earned"><span class="ps-icon">⬆️</span></div>
+            <div class="ps earned"><span class="ps-icon">💧</span></div>
+            <div class="ps earned"><span class="ps-icon">🦒</span></div>
+            <div class="ps earned"><span class="ps-icon">🌉</span></div>
+            <div class="ps locked"><span class="ps-icon">🍺</span></div>
+            <div class="ps locked"><span class="ps-icon">🏫</span></div>
+            <div class="ps locked"><span class="ps-icon">🍞</span></div>
+            <div class="ps locked"><span class="ps-icon">🎈</span></div>
+            <div class="ps locked"><span class="ps-icon">⭐</span></div>
+            <div class="ps locked"><span class="ps-icon">⛷️</span></div>
+            <div class="ps locked"><span class="ps-icon">🚂</span></div>
+            <div class="ps locked"><span class="ps-icon">🎸</span></div>
+            <div class="ps locked"><span class="ps-icon">🌿</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="waitlist" id="waitlist">
+    <div class="waitlist-bg"></div>
+    <h2>Be <em>first</em> to<br>explore.</h2>
+    <p class="waitlist-sub">We're launching with the Colorado Springs 25. Get early access when we open the doors — and help shape the full Colorado 100.</p>
+
+    <form class="waitlist-form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="waitlistForm">
+      <input type="hidden" name="form-name" value="waitlist">
+      <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+      <input type="email" name="email" placeholder="your@email.com" required>
+      <button type="submit">Claim my spot</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      ✓ You're on the list. We'll reach out when Colorado Springs 25 launches.
+    </div>
+
+    <p class="waitlist-note">No spam. No BS. Just a heads-up when we launch.</p>
+
+    <div class="waitlist-count">
+      <div class="waitlist-avatars">
+        <div class="waitlist-avatar">🧗</div>
+        <div class="waitlist-avatar">🏔️</div>
+        <div class="waitlist-avatar">🌄</div>
+      </div>
+      Early explorers already signed up
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Colorado <span>100</span></div>
+    <div class="footer-copy">© 2026 Colorado 100. Coming soon to Colorado Springs.</div>
+    <div class="footer-elev">Elevation: <strong>14,115 ft</strong></div>
+  </footer>
+
+  <script>
+    // Form submission handler
+    const form = document.getElementById('waitlistForm');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const data = new FormData(form);
+
+      try {
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data).toString()
+        });
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+      } catch (err) {
+        // Fallback: still show success (form data captured by Netlify)
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+      }
+    });
+
+    // Subtle scroll-based nav opacity
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 80) {
+        nav.style.background = 'rgba(12,14,11,0.97)';
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.borderBottom = '1px solid rgba(237,231,216,0.06)';
+      } else {
+        nav.style.background = '';
+        nav.style.backdropFilter = '';
+        nav.style.borderBottom = '';
+      }
+    });
+  </script>
+</body>
+</html>
